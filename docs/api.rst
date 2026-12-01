@@ -139,6 +139,8 @@ Define and visualize clonotypes
    tl.clonotype_convergence
    tl.clonotype_network
    tl.clonotype_network_igraph
+   tl.spatial_clonotype_metrics
+   tl.spatial_clonotype_distance
 
 Analyse clonal diversity
 ^^^^^^^^^^^^^^^^^^^^^^^^

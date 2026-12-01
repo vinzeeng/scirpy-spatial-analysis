@@ -87,6 +87,18 @@ Install the optional dependency with ``pip install "scirpy[spatial]"``. Store AI
 in an AnnData table named ``adata``. :class:`~scirpy.util.DataHandler` exposes that
 table as ``.adata`` and writes results to it in place. To use a different table, select it with
 ``DataHandler(sdata, table_key="receptors").adata``.
+``spatial_clonotype_metrics`` also accepts ``table_key`` directly.
+
+Keep spatial coordinates in a Points element with ``x`` and ``y`` columns, indexed by
+the same cell barcodes as the table. The following example assumes the table
+already contains clonotype assignments, and Points is named ``spatial``.
+
+.. code-block:: python
+
+    metrics = ir.tl.spatial_clonotype_metrics(sdata, clonotype_key="cc_aa_tcrdist", min_cells=2)
+
+Metrics are calculated per clonotype and stored in the table's
+``uns["spatial_clonotype_metrics"]``. Distances use the input coordinate units.
 
 
 .. _chain-indices:
