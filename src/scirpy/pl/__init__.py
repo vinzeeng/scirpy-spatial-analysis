@@ -7,6 +7,7 @@ from ._diversity import alpha_diversity
 from ._group_abundance import group_abundance
 from ._logoplots import logoplot_cdr3_motif
 from ._repertoire_overlap import repertoire_overlap
+from ._spatial_ir_query import spatial_ir_query
 from ._spectratype import spectratype
 from ._vdj_usage import vdj_usage
 from .base import embedding

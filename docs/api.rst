@@ -162,6 +162,7 @@ Query reference databases
    tl.ir_query
    tl.ir_query_annotate
    tl.ir_query_annotate_df
+   tl.spatial_ir_query
 
 V(D)J gene usage
 ^^^^^^^^^^^^^^^^
@@ -210,6 +211,7 @@ when calling the plotting function or need to be precomputed and stored in
    pl.repertoire_overlap
    pl.clonotype_modularity
    pl.clonotype_network
+   pl.spatial_ir_query
    pl.clonotype_imbalance
    pl.logoplot_cdr3_motif
 

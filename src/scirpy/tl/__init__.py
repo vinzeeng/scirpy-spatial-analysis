@@ -10,4 +10,5 @@ from ._ir_query import ir_query, ir_query_annotate, ir_query_annotate_df
 from ._mutational_load import mutational_load
 from ._repertoire_overlap import repertoire_overlap
 from ._spatial_clonotype_distance import spatial_clonotype_distance, spatial_clonotype_metrics
+from ._spatial_ir_query import spatial_ir_query
 from ._spectratype import spectratype

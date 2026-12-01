@@ -87,7 +87,7 @@ Install the optional dependency with ``pip install "scirpy[spatial]"``. Store AI
 in an AnnData table named ``adata``. :class:`~scirpy.util.DataHandler` exposes that
 table as ``.adata`` and writes results to it in place. To use a different table, select it with
 ``DataHandler(sdata, table_key="receptors").adata``.
-``spatial_clonotype_metrics`` also accepts ``table_key`` directly.
+The spatial functions also accept ``table_key`` directly.
 
 Keep spatial coordinates in a Points element with ``x`` and ``y`` columns, indexed by
 the same cell barcodes as the table. The following example assumes the table
@@ -97,8 +97,18 @@ already contains clonotype assignments, and Points is named ``spatial``.
 
     metrics = ir.tl.spatial_clonotype_metrics(sdata, clonotype_key="cc_aa_tcrdist", min_cells=2)
 
+    ir.pp.index_chains(sdata)
+    ir.tl.spatial_ir_query(sdata, reference)
+    ax = ir.pl.spatial_ir_query(sdata, show=False)
+
 Metrics are calculated per clonotype and stored in the table's
 ``uns["spatial_clonotype_metrics"]``. Distances use the input coordinate units.
+The reference is an AnnData with AIRR data and ``antigen_species`` and
+``antigen_name`` columns in ``obs``. The query stores CDR3 amino-acid identity
+matches in ``uns["spatial_ir_query"]``, with one row per match. A match provides a
+reference annotation and does not establish functional antigen specificity.
+The plot can filter matches by antigen name and optionally restrict the background
+using ``cell_type`` in the Points element.
 
 
 .. _chain-indices:
