@@ -141,6 +141,26 @@ def test_data_handler_initalize_from_object(adata_tra):
     assert dh.adata is dh2.adata
 
 
+def test_data_handler_spatialdata(adata_tra):
+    spatialdata = pytest.importorskip("spatialdata")
+    adata = DataHandler(adata_tra, "airr").adata
+    del adata.obsm["chain_indices"]
+    points = pd.DataFrame({"x": np.arange(adata.n_obs), "y": np.zeros(adata.n_obs)}, index=adata.obs_names)
+    data = spatialdata.SpatialData(
+        tables={"query": adata}, points={"points": spatialdata.models.PointsModel.parse(points.sort_index())}
+    )
+    with pytest.raises(KeyError, match="adata"):
+        DataHandler(data)
+    params = DataHandler(data, airr_key="airr", table_key="query")
+    assert params.adata is data.tables["query"]
+    assert params.data is params.adata
+    assert DataHandler(params).spatialdata is data
+    ir.pp.index_chains(params, filter=["require_junction_aa"])
+    assert "chain_indices" in data.tables["query"].obsm
+    assert "spatial" not in params.adata.obsm
+    assert list(data.points) == ["points"]
+
+
 def test_is_symmetric():
     M = np.array([[1, 2, 2], [2, 1, 3], [2, 3, 1]])
     S_csr = scipy.sparse.csr_matrix(M)

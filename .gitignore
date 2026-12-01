@@ -144,3 +144,9 @@ dmypy.json
 .DS_Store
 
 uv.lock
+
+# Local spatial analysis inputs, scripts, notebooks and outputs
+/local-analysis/
+/SCP2176/
+/iggytop.h5ad
+/main.py
